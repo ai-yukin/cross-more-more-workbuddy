@@ -12,6 +12,18 @@
 
 **适合谁**：拥有多个 WorkBuddy 账号，且在同一台电脑上操作 WorkBuddy 的用户。**国内版 WorkBuddy 与 WorkBuddy AI（国际版）都支持，中文对话、英文对话都能用。**
 
+**一个 Skill 覆盖所有 WorkBuddy 组合**——下面五种场景都能接续：
+
+| 场景 | 老号（A）→ 新号（B） | 能否接续 |
+| --- | --- | --- |
+| ① 国内版 · 中文对话 | 国内版 A 账号 → 国内版 B 账号，全程中文 | ✅ |
+| ② 国内版 · 英文对话 | 国内版 A 账号 → 国内版 B 账号，全程英文 | ✅ |
+| ③ 国际版 · 英文对话 | WorkBuddy AI A 账号 → WorkBuddy AI B 账号，全程英文 | ✅ |
+| ④ 国际版 · 中文对话 | WorkBuddy AI A 账号 → WorkBuddy AI B 账号，全程中文 | ✅ |
+| ⑤ 国内版 ↔ 国际版 | 国内版 A 账号 ↔ WorkBuddy AI B 账号，两个方向都行，中英文都行 | ✅ |
+
+混着来也一样：老号说中文、新号用英文，或老号在国内版、新号在国际版，都照常接上。版本和界面语言只影响触发词说中文还是英文，不影响能不能接。两个版本都用的话，各自装一次同一份 Skill（见「四、使用流程」）。
+
 ---
 
 ## 一、你什么时候会需要它
@@ -178,7 +190,7 @@
 能。接续链按项目记录每一棒的账号与日期，回到原账号照样接得上，每次接续的开头都会列出完整的接力链。
 
 **Q9：国际版 WorkBuddy（WorkBuddy AI）或英文对话能用吗？**
-能。一个 Skill 同时适配国内版 WorkBuddy 与 WorkBuddy AI 国际版。英文对话里说 `remember this project with Cross-More-More`（记住）、`continue the last project with Cross-More-More`（接续）、`what projects do I have with Cross-More-More`（看项目）即可；没说关键词只说 `continue where we left off` 时，它同样会先反问一句要不要用 Cross-More-More。
+能。一个 Skill 同时适配国内版 WorkBuddy 与 WorkBuddy AI 国际版。英文对话里说 `remember this project with Cross-More-More`（记住）、`continue the last project with Cross-More-More`（接续）、`what projects do I have with Cross-More-More`（看项目）即可；没说关键词只说 `continue where we left off` 时，它同样会先反问一句要不要用 Cross-More-More。而且国内版与国际版之间也能互相接续：国内版账号记住的项目，国际版账号可以接，反过来也行，中文英文都可以。
 
 ---
 

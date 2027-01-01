@@ -12,6 +12,18 @@
 
 **Who it's for**: People who own more than one WorkBuddy account and use WorkBuddy on the same computer. **Works with both WorkBuddy desktop (China) and WorkBuddy AI (international), in Chinese or English conversations.**
 
+**One Skill covers every WorkBuddy combination** — all five setups below work:
+
+| Setup | Old account (A) → new account (B) | Handoff |
+| --- | --- | --- |
+| ① WorkBuddy desktop · Chinese | desktop A → desktop B, all in Chinese | ✅ |
+| ② WorkBuddy desktop · English | desktop A → desktop B, all in English | ✅ |
+| ③ WorkBuddy AI · English | WorkBuddy AI A → WorkBuddy AI B, all in English | ✅ |
+| ④ WorkBuddy AI · Chinese | WorkBuddy AI A → WorkBuddy AI B, all in Chinese | ✅ |
+| ⑤ Desktop ↔ WorkBuddy AI | desktop A ↔ WorkBuddy AI B, either direction, Chinese or English | ✅ |
+
+Mixing is fine too: account A in Chinese and account B in English, or account A on the desktop edition and account B on WorkBuddy AI — it hands over all the same. Edition and interface language only decide whether you phrase the trigger in Chinese or English; they do not change whether a handoff works. If you use both editions, install the same Skill once in each (see "4. How to use").
+
 ---
 
 ## 1. When you'll need it
@@ -178,7 +190,7 @@ No. Cross-More-More is a same-computer, same-OS-user capability: it does not cro
 Yes. The relay chain records each leg's account and date per project; the original account reconnects just the same, and every resume begins with the full relay chain.
 
 **Q9: Does it work with WorkBuddy AI (international) or in English?**
-Yes. One Skill covers both WorkBuddy desktop (China) and WorkBuddy AI (international). In English, say `remember this project with Cross-More-More`, `continue the last project with Cross-More-More`, or `what projects do I have with Cross-More-More`; if you only say `continue where we left off` without the keyword, it first asks whether to use Cross-More-More.
+Yes. One Skill covers both WorkBuddy desktop (China) and WorkBuddy AI (international). In English, say `remember this project with Cross-More-More`, `continue the last project with Cross-More-More`, or `what projects do I have with Cross-More-More`; if you only say `continue where we left off` without the keyword, it first asks whether to use Cross-More-More. The two editions also hand over to each other: a project remembered on a desktop-edition account resumes on a WorkBuddy AI account, and vice versa, in Chinese or English.
 
 ---
 

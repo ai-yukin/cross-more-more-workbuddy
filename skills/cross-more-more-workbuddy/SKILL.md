@@ -1,15 +1,15 @@
 ---
 name: cross-more-more-workbuddy
 slug: cross-more-more-workbuddy
-version: 1.1.1
+version: 1.1.2
 displayName: 跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin
 display_name: 跨多多 · 跨账号会话接续
 display_name_en: Cross-More-More · Cross-Account Session Handoff
 summary: "为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。"
 summary_en: "A cross-account session handoff Skill built for WorkBuddy. On the same computer, start a task in account A, switch to account B and open a new window — B picks up right where A left off."
-description: 为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。 Works for both Chinese and international WorkBuddy (desktop / WorkBuddy AI), in Chinese or English conversations.
+description: 为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。 国内版、国际版中英文对话都能用，两版之间也能互相接续。 Works for both Chinese and international WorkBuddy (desktop / WorkBuddy AI), in Chinese or English conversations, and hands work over even between the two editions.
 description_zh: 为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。
-description_en: A cross-account session handoff Skill built for WorkBuddy. On the same computer, start a task in account A, switch to account B and open a new window, and continue right where A left off. Works for both Chinese and international WorkBuddy (WorkBuddy AI), in Chinese or English.
+description_en: A cross-account session handoff Skill built for WorkBuddy. On the same computer, start a task in account A, switch to account B and open a new window, and continue right where A left off. Works for both Chinese and international WorkBuddy (WorkBuddy AI), in Chinese or English, and hands work over even between the two editions.
 author: Yukin
 license: MIT
 category: productivity
@@ -26,6 +26,18 @@ homepage: https://skillhub.cn/skills/user_c23d5798/cross-more-more-workbuddy
 **适合谁**：拥有多个 WorkBuddy 账号，且在同一台电脑上操作 WorkBuddy 的用户。本技能适配 **WorkBuddy 电脑版**（国内版）与 **WorkBuddy AI**（国际版），中文对话、英文对话都能用；只覆盖同一台电脑、同一个系统账号下的会话（换电脑、换系统用户接不上）。
 
 **Who it is for**: users with more than one WorkBuddy account on the same computer. Works with both WorkBuddy desktop (China) and WorkBuddy AI (international), in Chinese or English conversations. It only covers sessions under the same computer and the same OS user account.
+
+**五种组合都支持（同一份 Skill）**：
+
+| 场景 | 老号（A）→ 新号（B） | 支持 |
+| --- | --- | --- |
+| ① 国内版 · 中文对话 | 国内版 A → 国内版 B，全程中文 | ✅ |
+| ② 国内版 · 英文对话 | 国内版 A → 国内版 B，全程英文 | ✅ |
+| ③ 国际版 · 英文对话 | WorkBuddy AI A → WorkBuddy AI B，全程英文 | ✅ |
+| ④ 国际版 · 中文对话 | WorkBuddy AI A → WorkBuddy AI B，全程中文 | ✅ |
+| ⑤ 国内版 ↔ 国际版 | 国内版 A ↔ WorkBuddy AI B，双向、中英文皆可 | ✅ |
+
+版本与界面语言只决定触发词说中文（「跨多多」）还是英文（Cross-More-More），不影响能否接续；混着来（中文老号 → 英文新号、国内版老号 → 国际版新号）同样成立。两个版本都装时各自装一次同一份 Skill，账本共享。
 
 **什么时候需要它**
 
