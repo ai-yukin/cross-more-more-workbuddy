@@ -1,5 +1,9 @@
 # 更新日志
 
+## 1.1.1 — 2027-01-01
+
+- 修正 `accounts` 输出里一条指向不存在文档的提示（改为 `references/privacy.md`）。
+
 ## 1.1.0 — 2027-01-01
 
 - 一个 Skill 同时适配国内版 WorkBuddy 与 WorkBuddy AI（国际版）：自动识别 `~/.workbuddy` 与 `~/.workbuddy-ai` 两个数据根，两个版本都装时同时读取，输出里账号标注「国内版 / 国际版」。

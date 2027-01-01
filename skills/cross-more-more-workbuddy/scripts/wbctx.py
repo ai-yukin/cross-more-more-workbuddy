@@ -623,7 +623,7 @@ def cmd_accounts(args):
     emit("  · 只读白名单外的一切路径（仅允许 workbuddy.db 与 projects\\*\\*.jsonl）")
     emit("  · 文件名命中：Login Data / Cookies / WebStorage / Web Data / *.key / *.pem /"
          " *credential* / *token* / *.info")
-    emit("  · 本机具体凭据位置清单见 references/schema.md「禁读清单」章节")
+    emit("  · 本机具体凭据位置清单见 references/privacy.md「不读什么」一节")
     emit("")
     emit("提示：识别结果仅供标注，不用于权限判断。")
     return EXIT_OK
