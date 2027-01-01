@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner-kuaduoduo.png" alt="跨多多 · 为 WorkBuddy 量身定制的跨账号会话接续 Skill" width="100%">
+</p>
+
 # 跨多多 · 为 WorkBuddy 量身定制的跨账号会话接续 Skill
 
 > **跨多多（Cross-More-More）**：为 **WorkBuddy** 量身定制的跨账号会话接续 Skill。
@@ -174,3 +178,38 @@
 ---
 
 使用过程中有任何疑问，可联系作者邮箱：yukin12@agent.qq.com
+
+---
+
+## English
+
+**Cross-More-More** is an account-bridging session handoff Skill built exclusively for **WorkBuddy desktop**. On the same computer: start something in account A, switch to account B, open a new chat, and continue what A left unfinished — without retelling the background.
+
+**What it does**
+
+- Brings the handoff across accounts on the same machine: what was done, what is still undecided, the last reply, and excerpts of the previous session.
+- Keeps one shared project ledger on the machine, so any number of accounts can hand off in any order (A → B → C → back to A), each spending its own quota.
+- Shows the handoff and then stops to wait for you — it never continues working, never runs pending decisions, and never searches the web on its own.
+
+**What it never does**
+
+- No network requests, no uploads, no writes to any account's session records. The only thing that can leave this machine is an export you explicitly ask for (redacted by default).
+- Same computer, same OS user only. A different machine or OS user will not connect.
+
+**Install**
+
+- GitHub: `gh skill install ai-yukin/cross-more-more-workbuddy`
+- SkillHub: <https://skillhub.cn/skills/user_c23d5798/cross-more-more-workbuddy>
+- Or download `cross-more-more-workbuddy-1.0.3.zip` from the [Releases](https://github.com/ai-yukin/cross-more-more-workbuddy/releases) page.
+
+**Use**
+
+- In the old account, say: 「用跨多多记住这个项目」 ("remember this project with Cross-More-More").
+- Switch to another account, open a new chat, say: 「用跨多多继续上次的项目」 ("continue the last project with Cross-More-More").
+- Read the three-part handoff, then tell it what to do next.
+
+Requires WorkBuddy desktop (Windows / macOS) and Python 3, and reads local session data under `~/.workbuddy/`. Other agents can install it, but the commands will have nothing to read.
+
+---
+
+Questions or feedback: yukin12@agent.qq.com
