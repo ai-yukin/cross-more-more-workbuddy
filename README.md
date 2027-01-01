@@ -150,12 +150,18 @@
 ## 四、使用流程
 
 1. **装好 WorkBuddy 电脑版**（国内版或 WorkBuddy AI 国际版都可以；本 Skill 是为 WorkBuddy 定制的）。
-2. **装本 Skill**：在对话窗发送：
-   ```
-   从 SkillHub 下载安装「跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin」
-   ```
-   （也可以直接点本页右侧「下载 Zip 包安装」，或复制安装提示词。）
-3. **装一次，本机所有 WorkBuddy 账号可用**：只要装一次跨多多，同一台电脑里不管有多少个 WorkBuddy 账号，不管如何切换账号都可以使用跨多多。若同一台电脑还装了 WorkBuddy AI（国际版），在那边也装一次同一 Skill 即可——两边的账号共用同一本账本，国内版账号和国际版账号之间也能接力。
+2. **装本 Skill**（按你用的版本选；两个版本都用就都装）：
+   - **国内版 WorkBuddy**：在对话窗发送：
+     ```
+     从 SkillHub 下载安装「跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin」
+     ```
+     （也可以直接点本页右侧「下载 Zip 包安装」，或复制安装提示词。）
+   - **国际版 WorkBuddy AI**：技能页没有 SkillHub 页签，市场搜索框也搜不到 SkillHub 上的 Skill，用下面任一种方式装：
+     - 对话里让它装：发送 `用 SkillHub 搜「跨多多」，装到 ~/.workbuddy-ai/skills/`
+       （英文对话：`Search SkillHub for "cross-more-more" and install it into ~/.workbuddy-ai/skills/`）
+     - 手动装：把技能文件夹放进 `~/.workbuddy-ai/skills/cross-more-more-workbuddy/`，或在技能页用「Upload Skill / 添加技能」上传 zip。
+   - 两个提醒：**搜索词只写「跨多多」（英文只写 `cross-more-more`），别加别的字**——SkillHub 按名字前缀匹配，带别的词会搜不到；**国际版只读取 `~/.workbuddy-ai/skills/`**，所以让 WorkBuddy 代装时一定带上「装到 ~/.workbuddy-ai/skills/」，放到 `~/.workbuddy/skills/`（国内版目录）它看不到。
+3. **装一次，本机所有 WorkBuddy 账号可用**：装一次跨多多，同一台电脑里不管有多少个 WorkBuddy 账号、不管如何切换账号都可以使用跨多多。若同一台电脑还装了另一个版本，在那边也按第 2 步装一次同一 Skill 即可——两边共用同一本账本，国内版账号和国际版账号之间也能接力。
 4. **老号**：在准备交接的会话里说 **「用跨多多记住这个项目」**。WorkBuddy 会扫一遍还有哪些事等你确认、写下阶段总结、记入项目账本，再告诉你「可以了」。
 5. **换号**：在同一台电脑上切到另一个账号，新开一个对话，说 **「用跨多多继续上次的项目」**。
 6. **选项目**：如果标记过多个项目，它会列出来让你选一个；只标记过一个时直接接续。
@@ -190,7 +196,10 @@
 能。接续链按项目记录每一棒的账号与日期，回到原账号照样接得上，每次接续的开头都会列出完整的接力链。
 
 **Q9：国际版 WorkBuddy（WorkBuddy AI）或英文对话能用吗？**
-能。一个 Skill 同时适配国内版 WorkBuddy 与 WorkBuddy AI 国际版。英文对话里说 `remember this project with Cross-More-More`（记住）、`continue the last project with Cross-More-More`（接续）、`what projects do I have with Cross-More-More`（看项目）即可；没说关键词只说 `continue where we left off` 时，它同样会先反问一句要不要用 Cross-More-More。而且国内版与国际版之间也能互相接续：国内版账号记住的项目，国际版账号可以接，反过来也行，中文英文都可以。
+能。一个 Skill 同时适配国内版 WorkBuddy 与 WorkBuddy AI 国际版。英文对话里说 `remember this project with Cross-More-More`（记住）、`continue the last project with Cross-More-More`（接续）、`what projects do I have with Cross-More-More`（看项目）即可；没说关键词只说 `continue where we left off` 时，它同样会先反问一句要不要用 Cross-More-More。而且国内版与国际版之间也能互相接续：国内版账号记住的项目，国际版账号可以接，反过来也行，中文英文都可以。国际版的安装方式见 Q10。
+
+**Q10：在国际版 WorkBuddy AI 里搜不到跨多多？**
+国际版技能页的技能市场不检索 SkillHub，所以市场搜索框里搜不到——不是没上架。请按「四、使用流程」国际版那行装：在对话里发送 `用 SkillHub 搜「跨多多」，装到 ~/.workbuddy-ai/skills/`，或手动放进 `~/.workbuddy-ai/skills/cross-more-more-workbuddy/`。另外 SkillHub 搜索按名字前缀匹配，要搜就只搜「跨多多」或 `cross-more-more`，别加别的词。装好后国际版与国内版一样可用，两版之间也能互相接续。
 
 ---
 

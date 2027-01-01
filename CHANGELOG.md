@@ -1,5 +1,11 @@
 # 更新日志
 
+## 1.1.3 — 2027-01-01
+
+- 说明国内版与 WorkBuddy AI（国际版）各自的安装方式：国际版技能市场不检索 SkillHub，需在对话里让 WorkBuddy 去 SkillHub 搜索并装到 `~/.workbuddy-ai/skills/`，或手动放目录 / Upload Skill。
+- 提示 SkillHub 搜索只认名字前缀（只写「跨多多」或 `cross-more-more`，不加别的词），并提醒国际版只读取 `~/.workbuddy-ai/skills/`。
+- 新增 FAQ Q10（国际版搜不到怎么办）。
+
 ## 1.1.2 — 2027-01-01
 
 - 概述与 SKILL.md 明确列出「一个 Skill 覆盖所有 WorkBuddy 组合」：① 国内版·中文对话 ② 国内版·英文对话 ③ 国际版·英文对话 ④ 国际版·中文对话 ⑤ 国内版 ↔ 国际版互相接力，并说明混合场景同样成立。

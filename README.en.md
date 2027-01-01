@@ -150,12 +150,17 @@ All commands are called by WorkBuddy for you; you can also run them in a termina
 ## 4. Usage
 
 1. **Install WorkBuddy desktop** (either the China edition or WorkBuddy AI international — this Skill is built for WorkBuddy).
-2. **Install this Skill**: send in the chat window:
-   ```
-   从 SkillHub 下载安装「跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin」
-   ```
-   (Or click “Download Zip” on this page, or copy the install prompt.)
-3. **Install once, use with every WorkBuddy account on this computer**: one install of Cross-More-More covers any number of WorkBuddy accounts on the same computer, however you switch between them. If WorkBuddy AI (international) is also installed on the same computer, install the same Skill there too — both editions share one ledger, so a China-edition account and an international account can hand work over to each other.
+2. **Install this Skill** (pick your edition; install once in each if you use both):
+   - **WorkBuddy desktop (China)**: send in the chat window:
+     ```
+     从 SkillHub 下载安装「跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin」
+     ```
+     (Or click “Download Zip” on this page, or copy the install prompt.)
+   - **WorkBuddy AI (international)**: the Skills page has no SkillHub tab, and its marketplace search does not search SkillHub — install it either way below:
+     - In a chat, send `用 SkillHub 搜「跨多多」，装到 ~/.workbuddy-ai/skills/` — or in English: `Search SkillHub for "cross-more-more" and install it into ~/.workbuddy-ai/skills/`
+     - Or install manually: put the skill folder at `~/.workbuddy-ai/skills/cross-more-more-workbuddy/`, or upload the zip via “Upload Skill” on the Skills page.
+   - Notes: search only “跨多多” (or `cross-more-more`) with **no extra words** — SkillHub matches by name prefix, and extra words return nothing. WorkBuddy AI only reads `~/.workbuddy-ai/skills/`, so when asking WorkBuddy to install it, keep “~/.workbuddy-ai/skills/” in your request; a copy placed in `~/.workbuddy/skills/` (the desktop edition's folder) will not be seen.
+3. **Install once, use with every WorkBuddy account on this computer**: one install of Cross-More-More covers any number of WorkBuddy accounts on the same computer, however you switch between them. If the other edition is also installed on the same computer, install the same Skill there too (step 2) — both editions share one ledger, so a China-edition account and an international account can hand work over to each other.
 4. **Old account**: in the conversation you're about to hand over, say **“用跨多多记住这个项目”** (“remember this project with Cross-More-More”). WorkBuddy scans for anything still waiting for your confirmation, writes a stage summary, records it in the project ledger, and tells you it's ready.
 5. **Switch account**: on the same computer, switch to another account, open a new chat, and say **“用跨多多继续上次的项目”** (“continue the last project with Cross-More-More”).
 6. **Pick a project**: if more than one project was marked, it lists them for you to choose; with a single project it resumes directly.
@@ -190,7 +195,10 @@ No. Cross-More-More is a same-computer, same-OS-user capability: it does not cro
 Yes. The relay chain records each leg's account and date per project; the original account reconnects just the same, and every resume begins with the full relay chain.
 
 **Q9: Does it work with WorkBuddy AI (international) or in English?**
-Yes. One Skill covers both WorkBuddy desktop (China) and WorkBuddy AI (international). In English, say `remember this project with Cross-More-More`, `continue the last project with Cross-More-More`, or `what projects do I have with Cross-More-More`; if you only say `continue where we left off` without the keyword, it first asks whether to use Cross-More-More. The two editions also hand over to each other: a project remembered on a desktop-edition account resumes on a WorkBuddy AI account, and vice versa, in Chinese or English.
+Yes. One Skill covers both WorkBuddy desktop (China) and WorkBuddy AI (international). In English, say `remember this project with Cross-More-More`, `continue the last project with Cross-More-More`, or `what projects do I have with Cross-More-More`; if you only say `continue where we left off` without the keyword, it first asks whether to use Cross-More-More. The two editions also hand over to each other: a project remembered on a desktop-edition account resumes on a WorkBuddy AI account, and vice versa, in Chinese or English. For how to install on WorkBuddy AI, see Q10.
+
+**Q10: I can't find Cross-More-More in WorkBuddy AI's marketplace search?**
+WorkBuddy AI's marketplace does not search SkillHub, so it won't show up there — that doesn't mean it isn't published. Install it the WorkBuddy AI way in “4. Usage”: send `Search SkillHub for "cross-more-more" and install it into ~/.workbuddy-ai/skills/` in a chat, or put the skill folder at `~/.workbuddy-ai/skills/cross-more-more-workbuddy/`. On SkillHub, search only “跨多多” or `cross-more-more` — extra words return nothing. Once installed it works just like on the desktop edition, and the two editions hand over to each other.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: cross-more-more-workbuddy
 slug: cross-more-more-workbuddy
-version: 1.1.2
+version: 1.1.3
 displayName: 跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin
 display_name: 跨多多 · 跨账号会话接续
 display_name_en: Cross-More-More · Cross-Account Session Handoff
