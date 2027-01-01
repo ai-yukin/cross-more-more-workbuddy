@@ -10,7 +10,7 @@
 
 **一句话**：在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。
 
-**适合谁**：拥有多个 WorkBuddy 账号，且在同一台电脑上操作 WorkBuddy 的用户。
+**适合谁**：拥有多个 WorkBuddy 账号，且在同一台电脑上操作 WorkBuddy 的用户。**国内版 WorkBuddy 与 WorkBuddy AI（国际版）都支持，中文对话、英文对话都能用。**
 
 ---
 
@@ -137,13 +137,13 @@
 
 ## 四、使用流程
 
-1. **装好 WorkBuddy 电脑版**（本 Skill 是为 WorkBuddy 定制的）。
+1. **装好 WorkBuddy 电脑版**（国内版或 WorkBuddy AI 国际版都可以；本 Skill 是为 WorkBuddy 定制的）。
 2. **装本 Skill**：在对话窗发送：
    ```
    从 SkillHub 下载安装「跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin」
    ```
    （也可以直接点本页右侧「下载 Zip 包安装」，或复制安装提示词。）
-3. **装一次，本机所有 WorkBuddy 账号可用**：只要装一次跨多多，同一台电脑里不管有多少个 WorkBuddy 账号，不管如何切换账号都可以使用跨多多。
+3. **装一次，本机所有 WorkBuddy 账号可用**：只要装一次跨多多，同一台电脑里不管有多少个 WorkBuddy 账号，不管如何切换账号都可以使用跨多多。若同一台电脑还装了 WorkBuddy AI（国际版），在那边也装一次同一 Skill 即可——两边的账号共用同一本账本，国内版账号和国际版账号之间也能接力。
 4. **老号**：在准备交接的会话里说 **「用跨多多记住这个项目」**。WorkBuddy 会扫一遍还有哪些事等你确认、写下阶段总结、记入项目账本，再告诉你「可以了」。
 5. **换号**：在同一台电脑上切到另一个账号，新开一个对话，说 **「用跨多多继续上次的项目」**。
 6. **选项目**：如果标记过多个项目，它会列出来让你选一个；只标记过一个时直接接续。
@@ -176,6 +176,9 @@
 
 **Q8：我换到别的号聊了几天，又换回原来的号，还能接吗？**
 能。接续链按项目记录每一棒的账号与日期，回到原账号照样接得上，每次接续的开头都会列出完整的接力链。
+
+**Q9：国际版 WorkBuddy（WorkBuddy AI）或英文对话能用吗？**
+能。一个 Skill 同时适配国内版 WorkBuddy 与 WorkBuddy AI 国际版。英文对话里说 `remember this project with Cross-More-More`（记住）、`continue the last project with Cross-More-More`（接续）、`what projects do I have with Cross-More-More`（看项目）即可；没说关键词只说 `continue where we left off` 时，它同样会先反问一句要不要用 Cross-More-More。
 
 ---
 

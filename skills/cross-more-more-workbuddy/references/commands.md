@@ -5,10 +5,12 @@
 ## 调用方式
 
 ```
-python "$HOME/.workbuddy/skills/cross-more-more-workbuddy/scripts/wbctx.py" <子命令> [参数]
+python "$HOME/.workbuddy/skills/cross-more-more-workbuddy/scripts/wbctx.py" <子命令> [参数]          # 国内版
+python "$HOME/.workbuddy-ai/skills/cross-more-more-workbuddy/scripts/wbctx.py" <子命令> [参数]     # 国际版（WorkBuddy AI）
 ```
 
 - Windows 下 `$HOME` 展开为 `%USERPROFILE%`，或直接用完整路径。
+- 数据根自动识别：国内版 `~/.workbuddy`、国际版（WorkBuddy AI）`~/.workbuddy-ai`；两个都装时两边都读，输出里账号后标注 `（国内版）`／`（国际版）`。可用 `CMM_WORKBUDDY_HOME`（逗号分隔路径）强制指定。
 - 仅依赖 Python 标准库，不需要安装任何第三方包。
 - 每个子命令都支持 `--json`，输出结构化结果，便于脚本或 WorkBuddy 继续处理。
 - 每个子命令都可以加 `--help` 查看完整参数与默认值。
@@ -28,7 +30,7 @@ python "$HOME/.workbuddy/skills/cross-more-more-workbuddy/scripts/wbctx.py" <子
 
 | 内容 | 默认位置 |
 | --- | --- |
-| 数据根目录 | `~/.workbuddy/cross-more-more/`（可用环境变量 `CMM_HOME` 改写） |
+| 数据根目录 | `~/.workbuddy/cross-more-more/`（国内版存在时优先；只有国际版时为 `~/.workbuddy-ai/cross-more-more/`；可用环境变量 `CMM_HOME` 改写） |
 | 账号别名表 | `<数据目录>/accounts.json` |
 | 项目账本 | `<数据目录>/state/projects/<项目名>.md` |
 | 交接件 | `<数据目录>/handoff/` |

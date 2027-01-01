@@ -1,17 +1,19 @@
 ---
 name: cross-more-more-workbuddy
 slug: cross-more-more-workbuddy
-version: 1.0.3
+version: 1.1.0
 displayName: 跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin
 display_name: 跨多多 · 跨账号会话接续
-display_name_en: Cross-More-More WorkBuddy
+display_name_en: Cross-More-More · Cross-Account Session Handoff
 summary: "为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。"
-description: 为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。
+summary_en: "A cross-account session handoff Skill built for WorkBuddy. On the same computer, start a task in account A, switch to account B and open a new window — B picks up right where A left off."
+description: 为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。 Works for both Chinese and international WorkBuddy (desktop / WorkBuddy AI), in Chinese or English conversations.
 description_zh: 为 WorkBuddy 量身定制的跨账号会话接续 Skill。在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。
+description_en: A cross-account session handoff Skill built for WorkBuddy. On the same computer, start a task in account A, switch to account B and open a new window, and continue right where A left off. Works for both Chinese and international WorkBuddy (WorkBuddy AI), in Chinese or English.
 author: Yukin
 license: MIT
 category: productivity
-tags: [跨账号会话接续, 多账号并行, 换号续做, 积分告急, 工作连续性, 会话接续, 接上次, 换号继续, 跨多多, 交接件, 上下文桥, 记忆接续, WorkBuddy, WorkBuddy电脑版, 会话交接, 项目账本, 跨账号]
+tags: [跨账号会话接续, 多账号并行, 换号续做, 积分告急, 工作连续性, 会话接续, 接上次, 换号继续, 跨多多, 交接件, 上下文桥, 记忆接续, WorkBuddy, WorkBuddy电脑版, WorkBuddy AI, 会话交接, 项目账本, 跨账号, cross-more-more, session handoff, cross-account, multi-account, context bridge, WorkBuddy]
 agent_created: true
 visibility: public
 homepage: https://skillhub.cn/skills/user_c23d5798/cross-more-more-workbuddy
@@ -21,7 +23,9 @@ homepage: https://skillhub.cn/skills/user_c23d5798/cross-more-more-workbuddy
 
 **一句话**：在同一台电脑的 WorkBuddy 上，A 账号聊到一半，切到 B 账号新开一个窗口，还能接着把 A 账号没干完的工作继续干下去。
 
-**适合谁**：拥有多个 WorkBuddy 账号，且在同一台电脑上操作 WorkBuddy 的用户。本技能仅适配 **WorkBuddy 电脑版**，只覆盖同一台电脑、同一个系统账号下的会话（换电脑、换系统用户接不上）。
+**适合谁**：拥有多个 WorkBuddy 账号，且在同一台电脑上操作 WorkBuddy 的用户。本技能适配 **WorkBuddy 电脑版**（国内版）与 **WorkBuddy AI**（国际版），中文对话、英文对话都能用；只覆盖同一台电脑、同一个系统账号下的会话（换电脑、换系统用户接不上）。
+
+**Who it is for**: users with more than one WorkBuddy account on the same computer. Works with both WorkBuddy desktop (China) and WorkBuddy AI (international), in Chinese or English conversations. It only covers sessions under the same computer and the same OS user account.
 
 **什么时候需要它**
 
@@ -38,7 +42,15 @@ homepage: https://skillhub.cn/skills/user_c23d5798/cross-more-more-workbuddy
 
 ## 什么时候用（认「跨多多」+ 意图，句式不限）
 
-只要用户句子里**含「跨多多」**且表达下面某种意图就触发，不要求一字不差：
+只要用户句子里**含「跨多多」**且表达下面某种意图就触发，不要求一字不差。英文对话里同样触发：句子里含 **Cross-More-More**（大小写、空格不限，如 cross more more）加对应意图词即可。
+
+| 用户在英文里说什么 | 做什么 |
+| --- | --- |
+| Cross-More-More + remember / note / mark this project | 动作 A：记住并准备交接 |
+| Cross-More-More + continue / resume / pick up this project | 动作 B：接续（只呈现，不续做） |
+| Cross-More-More + projects / list / what projects | 列已标记项目（`projects`） |
+| Cross-More-More + hand off / export handoff | `handoff` / `handoff --export` |
+| Cross-More-More + accounts / read <session> | `accounts` / `ledger` / `show` |
 
 | 用户说什么 | 做什么 |
 | --- | --- |
@@ -51,14 +63,17 @@ homepage: https://skillhub.cn/skills/user_c23d5798/cross-more-more-workbuddy
 **兜底（只问不做）**：句子里**没有**「跨多多」时，绝不直接跑命令，最多先问一句「要不要用跨多多接续？」——用户答要，再走对应动作。触发兜底的情形包括：
 
 - 只是习惯性地说「接着上次继续」「继续上次的项目」；
-- 明显在问换号续做，例如「积分快用完了，换个号接着做」「怎么让另一个账号接上刚才的工作」「工作号和私人号怎么接力」。
+- 明显在问换号续做，例如「积分快用完了，换个号接着做」「怎么让另一个账号接上刚才的工作」「工作号和私人号怎么接力」；
+- 英文里只说 "continue where we left off" / "pick up my last task" / "switch accounts and keep going" 而没带 Cross-More-More → 只问一句 "Would you like to resume with Cross-More-More?"。
+
+**回复语言**：用用户当前对话的语言回复。英文对话时把脚本输出的中文标签转述为英文（如 结论→Conclusions、待决→Open questions、断点→Resume point），但**引用老会话的原文一律照录，不翻译、不缩写**。
 
 不适用：查询实时信息、跨设备同步、修改或删除任何会话、**把旧账号的会话搬进新账号的侧边栏/项目列表**。用户问「能不能把老号会话弄到新号列表里」→ 明确回答不能：本技能不做界面搬运，只把该带的内容读出来交给当前会话。
 
 ## 硬边界（必须遵守）
 
-1. **只读**：只以只读方式打开 `~/.workbuddy/workbuddy.db` 与 `~/.workbuddy/projects/*/*.jsonl`；**绝不写回**任何会话数据文件。
-2. **唯一的写**：`note` 写数据目录 `~/.workbuddy/cross-more-more/state/projects/<项目名>.md`，`handoff --export` 写 `~/.workbuddy/cross-more-more/handoff/`，`init` 写 `~/.workbuddy/cross-more-more/accounts.json`。可用环境变量 `CMM_HOME` 改数据目录。
+1. **只读**：只以只读方式打开数据根下的 `workbuddy.db` 与 `projects/*/*.jsonl`；**绝不写回**任何会话数据文件。数据根自动识别：国内版 `~/.workbuddy`、国际版（WorkBuddy AI）`~/.workbuddy-ai`，两个都装时两边都读；`CMM_WORKBUDDY_HOME`（逗号分隔）可强制指定。
+2. **唯一的写**：`note` 写数据目录 `state/projects/<项目名>.md`，`handoff --export` 写 `handoff/`，`init` 写 `accounts.json`。数据目录默认 `~/.workbuddy/cross-more-more`（国内版在就用它，只有国际版时落 `~/.workbuddy-ai/cross-more-more`），可用环境变量 `CMM_HOME` 改；账本本机共享，国内版账号与国际版账号之间也能接力。
 3. **不联网、不启动本地服务、不读凭据**。输出里不许出现令牌/密码。
 4. `resume` / `show` 的输出留在本机当前会话，**不要整段贴到外部**；要外发只用 `handoff --export` 的交接件。
 5. **接续 ≠ 继续干活**：做动作 B 时**只呈现，然后停住**。不许联网、不许执行账本里的待决/待确认、不许替用户拍板、不许自行给「下一步 A/B/C」、不许写 `note`（除非用户明确要）。
@@ -66,10 +81,11 @@ homepage: https://skillhub.cn/skills/user_c23d5798/cross-more-more-workbuddy
 ## 命令入口
 
 ```
-python "$HOME/.workbuddy/skills/cross-more-more-workbuddy/scripts/wbctx.py" <子命令> [参数]
+python "$HOME/.workbuddy/skills/cross-more-more-workbuddy/scripts/wbctx.py" <子命令> [参数]          # 国内版
+python "$HOME/.workbuddy-ai/skills/cross-more-more-workbuddy/scripts/wbctx.py" <子命令> [参数]     # 国际版
 ```
 
-Windows 下 `$HOME` 可写成 `%USERPROFILE%` 或直接展开后路径。首次使用先跑 `init`（只需一次，登记本机账号别名）。
+哪个客户端里调用就写哪个路径（两个版本各装一份同一技能，账本共享）。Windows 下 `$HOME` 可写成 `%USERPROFILE%` 或直接展开后路径。首次使用先跑 `init`（只需一次，登记本机账号别名）。
 
 | 命令 | 作用 | 典型用法 |
 | --- | --- | --- |
@@ -147,6 +163,7 @@ Windows 下 `$HOME` 可写成 `%USERPROFILE%` 或直接展开后路径。首次�
 
 ## 故障排查
 
+- `accounts` 输出里账号后面带 `（国内版）`／`（国际版）`，就是该账号所在的数据根；切换或新装国际版后补跑一次 `init` 即可登记新账号。
 - 首次使用、或输出里账号全显示 `[归属未知]` → 先跑 `init`（只登记本机已有的账号，不改别的；切换账号**不用重装技能**，账本是本机共享的，新账号没登记过时补跑一次 `init` 即可）。
 - 任何输出看起来可疑（轮数为 0 等）→ 先跑 `--selftest`。
 - `--selftest` 有 FAIL：多半是会话数据格式随宿主版本变了，**先如实告诉用户，不要硬猜**；用 `ledger` 仍可列出会话元信息。

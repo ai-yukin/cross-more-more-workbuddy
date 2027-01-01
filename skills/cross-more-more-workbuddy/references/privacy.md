@@ -8,8 +8,8 @@
 
 | 位置 | 用途 |
 | --- | --- |
-| `~/.workbuddy/workbuddy.db` | 会话索引：会话 ID、归属账号、标题、时间 |
-| `~/.workbuddy/projects/*/*` 下的会话正文文件 | 会话原文（仅按会话 ID 读取对应文件） |
+| `~/.workbuddy/workbuddy.db`（国内版）与 `~/.workbuddy-ai/workbuddy.db`（国际版） | 会话索引：会话 ID、归属账号、标题、时间 |
+| 两者 `projects/*/*` 下的会话正文文件 | 会话原文（仅按会话 ID 读取对应文件） |
 | `<数据目录>/accounts.json` | 本工具自己生成的账号别名表 |
 
 打开方式：数据库以**只读 URI** 打开并设置 `query_only`；正文文件只读打开。没有任何写回会话数据的代码路径。
@@ -24,7 +24,7 @@
 
 ## 写什么
 
-唯一的写入发生在数据目录 `~/.workbuddy/cross-more-more/` 内：
+唯一的写入发生在数据目录内（默认 `~/.workbuddy/cross-more-more/`；只有国际版时为 `~/.workbuddy-ai/cross-more-more/`）：
 
 | 写入点 | 触发命令 |
 | --- | --- |
@@ -69,12 +69,12 @@
 
 ## 数据清理
 
-- 项目账本、交接件、账号别名表都在数据目录里，删除对应文件即可清理；删除整个 `~/.workbuddy/cross-more-more/` 目录即可完全复位。
+- 项目账本、交接件、账号别名表都在数据目录里，删除对应文件即可清理；删除整个数据目录（`~/.workbuddy/cross-more-more/` 或 `~/.workbuddy-ai/cross-more-more/`）即可完全复位。
 - 卸载技能不会动你的 WorkBuddy 会话数据（本工具从未写入过它们）。
 
 ## 更换数据目录
 
-设置环境变量 `CMM_HOME` 可把数据目录换到别处（例如多套项目账本分开存放）：
+设置环境变量 `CMM_HOME` 可把数据目录换到别处（例如多套项目账本分开存放）；设置 `CMM_WORKBUDDY_HOME`（逗号分隔路径）可强制指定要读的数据根：
 
 ```
 CMM_HOME=/path/to/dir wbctx.py projects

@@ -10,7 +10,7 @@
 
 **In one sentence**: On the same computer running WorkBuddy, start a task in account A, switch to account B, open a new window, and carry on with the work account A left unfinished.
 
-**Who it's for**: People who own more than one WorkBuddy account and use WorkBuddy on the same computer.
+**Who it's for**: People who own more than one WorkBuddy account and use WorkBuddy on the same computer. **Works with both WorkBuddy desktop (China) and WorkBuddy AI (international), in Chinese or English conversations.**
 
 ---
 
@@ -137,13 +137,13 @@ All commands are called by WorkBuddy for you; you can also run them in a termina
 
 ## 4. Usage
 
-1. **Install WorkBuddy desktop** (this Skill is built for WorkBuddy).
+1. **Install WorkBuddy desktop** (either the China edition or WorkBuddy AI international — this Skill is built for WorkBuddy).
 2. **Install this Skill**: send in the chat window:
    ```
    从 SkillHub 下载安装「跨多多-跨账号会话接续-WorkBuddy电脑版专用©Yukin」
    ```
    (Or click “Download Zip” on this page, or copy the install prompt.)
-3. **Install once, use with every WorkBuddy account on this computer**: one install of Cross-More-More covers any number of WorkBuddy accounts on the same computer, however you switch between them.
+3. **Install once, use with every WorkBuddy account on this computer**: one install of Cross-More-More covers any number of WorkBuddy accounts on the same computer, however you switch between them. If WorkBuddy AI (international) is also installed on the same computer, install the same Skill there too — both editions share one ledger, so a China-edition account and an international account can hand work over to each other.
 4. **Old account**: in the conversation you're about to hand over, say **“用跨多多记住这个项目”** (“remember this project with Cross-More-More”). WorkBuddy scans for anything still waiting for your confirmation, writes a stage summary, records it in the project ledger, and tells you it's ready.
 5. **Switch account**: on the same computer, switch to another account, open a new chat, and say **“用跨多多继续上次的项目”** (“continue the last project with Cross-More-More”).
 6. **Pick a project**: if more than one project was marked, it lists them for you to choose; with a single project it resumes directly.
@@ -176,6 +176,9 @@ No. Cross-More-More is a same-computer, same-OS-user capability: it does not cro
 
 **Q8: I worked on another account for a few days, then switched back — can I still resume?**
 Yes. The relay chain records each leg's account and date per project; the original account reconnects just the same, and every resume begins with the full relay chain.
+
+**Q9: Does it work with WorkBuddy AI (international) or in English?**
+Yes. One Skill covers both WorkBuddy desktop (China) and WorkBuddy AI (international). In English, say `remember this project with Cross-More-More`, `continue the last project with Cross-More-More`, or `what projects do I have with Cross-More-More`; if you only say `continue where we left off` without the keyword, it first asks whether to use Cross-More-More.
 
 ---
 

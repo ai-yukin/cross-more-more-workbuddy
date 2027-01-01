@@ -15,11 +15,58 @@ from datetime import datetime
 
 
 HOME = os.path.expanduser("~")
-WB = os.path.join(HOME, ".workbuddy")
-DB = os.path.join(WB, "workbuddy.db")
-PROJECTS = os.path.join(WB, "projects")
+CN_HOME = os.path.join(HOME, ".workbuddy")
+AI_HOME = os.path.join(HOME, ".workbuddy-ai")
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CMM_HOME = os.path.expanduser(os.environ.get("CMM_HOME") or os.path.join(WB, "cross-more-more"))
+
+EDITION_CN = "国内版"
+EDITION_AI = "国际版"
+
+WB_HINT = CN_HOME
+
+
+def _mk_root(home, edition=None):
+    home = os.path.abspath(os.path.expanduser(home))
+    if edition is None:
+        base = os.path.basename(home).lower()
+        if base == ".workbuddy-ai":
+            edition = EDITION_AI
+        elif base == ".workbuddy":
+            edition = EDITION_CN
+        else:
+            edition = "自定义"
+    return {
+        "home": home,
+        "db": os.path.join(home, "workbuddy.db"),
+        "projects": os.path.join(home, "projects"),
+        "edition": edition,
+    }
+
+
+def discover_roots():
+    env = (os.environ.get("CMM_WORKBUDDY_HOME") or "").strip()
+    if env:
+        parts = [p.strip() for p in env.split(",") if p.strip()]
+        return [_mk_root(p) for p in parts]
+    out = []
+    for p in (CN_HOME, AI_HOME):
+        if os.path.isdir(p):
+            out.append(_mk_root(p))
+    if not out:
+        out.append(_mk_root(CN_HOME))
+    return out
+
+
+def _default_cmm_home():
+    if os.path.isdir(CN_HOME):
+        return os.path.join(CN_HOME, "cross-more-more")
+    if os.path.isdir(AI_HOME):
+        return os.path.join(AI_HOME, "cross-more-more")
+    return os.path.join(CN_HOME, "cross-more-more")
+
+
+ROOTS = discover_roots()
+CMM_HOME = os.path.expanduser(os.environ.get("CMM_HOME") or _default_cmm_home())
 ALIAS_FILE = os.path.join(CMM_HOME, "accounts.json")
 
 EXIT_OK = 0
@@ -48,11 +95,14 @@ DENY_NAME_PATTERNS = [
 def guard_read(path):
     ap = os.path.abspath(path)
     low = ap.lower()
-    ok = (
-        low == os.path.abspath(DB).lower()
-        or low == os.path.abspath(ALIAS_FILE).lower()
-        or low.startswith(os.path.abspath(PROJECTS).lower() + os.sep)
-    )
+    ok = low == os.path.abspath(ALIAS_FILE).lower()
+    for root in ROOTS:
+        if low == root["db"].lower():
+            ok = True
+            break
+        if low.startswith(root["projects"].lower() + os.sep):
+            ok = True
+            break
     if not ok:
         die(EXIT_ARG, "拒绝：凭据路径（不在只读白名单内） -> %s" % ap)
     name = os.path.basename(ap).lower()
@@ -62,8 +112,15 @@ def guard_read(path):
     return ap
 
 
-def guard_db():
-    return guard_read(DB)
+def guard_db(path=None):
+    if path is None:
+        for root in ROOTS:
+            if os.path.isfile(root["db"]):
+                path = root["db"]
+                break
+        else:
+            path = ROOTS[0]["db"]
+    return guard_read(path)
 
 
 REDACT_PATTERNS = [
@@ -203,8 +260,8 @@ def resolve_account(tok):
         (tok, "、".join(sorted(table.keys()))))
 
 
-def connect_ro():
-    path = guard_db()
+def connect_ro(db_path=None):
+    path = guard_db(db_path)
     con = sqlite3.connect("file:" + path.replace(os.sep, "/") + "?mode=ro", uri=True)
     con.execute("PRAGMA query_only=ON")
     return con
@@ -225,13 +282,49 @@ def sessions_index(con):
     return out
 
 
-def jsonl_path(session_id):
-    hits = glob.glob(os.path.join(PROJECTS, "*", session_id + ".jsonl"))
-    return hits[0] if hits else None
+def load_index():
+    idx = {}
+    found = 0
+    for root in ROOTS:
+        if not os.path.isfile(root["db"]):
+            continue
+        con = connect_ro(root["db"])
+        try:
+            rows = sessions_index(con)
+        finally:
+            con.close()
+        found += 1
+        for sid, row in rows.items():
+            old = idx.get(sid)
+            if old is not None and (row.get("last_activity_at") or 0) <= (old.get("last_activity_at") or 0):
+                continue
+            row["_root"] = root["home"]
+            row["_edition"] = root["edition"]
+            idx[sid] = row
+    if not found:
+        die(EXIT_DATA, "未找到会话数据库。已查找：%s" %
+            "、".join(r["db"] for r in ROOTS))
+    return idx
+
+
+def jsonl_path(session_id, root_home=None):
+    ordered = ROOTS
+    if root_home:
+        target = os.path.abspath(root_home)
+        ordered = ([r for r in ROOTS if os.path.abspath(r["home"]) == target] +
+                   [r for r in ROOTS if os.path.abspath(r["home"]) != target])
+    for root in ordered:
+        hits = glob.glob(os.path.join(root["projects"], "*", session_id + ".jsonl"))
+        if hits:
+            return hits[0]
+    return None
 
 
 def all_jsonl_paths():
-    return glob.glob(os.path.join(PROJECTS, "*", "*.jsonl"))
+    out = []
+    for root in ROOTS:
+        out.extend(glob.glob(os.path.join(root["projects"], "*", "*.jsonl")))
+    return out
 
 
 REMIND = re.compile(r"<system-reminder.*?</system-reminder>", re.S)
@@ -340,7 +433,7 @@ def session_title(row, ai_title=None):
     return "(无标题)"
 
 
-def detect_self(con, idx):
+def detect_self(idx):
     latest = None
     for p in all_jsonl_paths():
         try:
@@ -353,7 +446,9 @@ def detect_self(con, idx):
         sid = os.path.splitext(os.path.basename(latest[1]))[0]
         row = idx.get(sid)
         if row and row.get("user_id"):
-            return row["user_id"], "最近写入的会话正文（%s）" % os.path.basename(latest[1])
+            ed = row.get("_edition")
+            return row["user_id"], "最近写入的会话正文（%s%s）" % (
+                os.path.basename(latest[1]), ("｜" + ed) if ed else "")
 
     cwd = os.path.abspath(os.getcwd()).lower().replace("\\", "/").rstrip("/")
     best = None
@@ -379,9 +474,7 @@ def _auto_alias(uid, taken):
 
 
 def cmd_init(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    con.close()
+    idx = load_index()
 
     table = load_aliases()
     taken = set(table.keys())
@@ -418,6 +511,8 @@ def cmd_init(args):
                          "added": added, "total": len(table)}, ensure_ascii=False))
         return EXIT_OK
     emit("数据目录：%s" % CMM_HOME)
+    emit("已发现数据根：%s" % "、".join(
+        "%s（%s）" % (r["home"], r["edition"]) for r in ROOTS))
     emit("账号别名表：%s" % ALIAS_FILE)
     if added:
         emit("新登记 %d 个账号：%s" % (len(added), "、".join(a["alias"] for a in added)))
@@ -427,16 +522,14 @@ def cmd_init(args):
 
 
 def cmd_whoami(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    con.close()
+    idx = load_index()
 
     if args.self:
         uid, alias = resolve_account(args.self)
         source = "命令行指定 --self %s" % args.self
         identified = True
     else:
-        uid, source = detect_self(con, idx)
+        uid, source = detect_self(idx)
         if not uid:
             emit("未识别当前账号。请显式指定：\n"
                  "  wbctx.py whoami --self <别名|uuid>\n"
@@ -448,10 +541,12 @@ def cmd_whoami(args):
     alias = alias or UNKNOWN_ALIAS
     own = [r for r in idx.values() if r.get("user_id") == uid and not r.get("deleted_at")]
     last = max([r.get("last_activity_at") or 0 for r in own] or [0])
+    editions = sorted({r.get("_edition") for r in own if r.get("_edition")})
 
     if args.json:
         emit(json.dumps({
             "account": {"alias": alias, "user_id": uid},
+            "editions": editions,
             "source": source,
             "identified": identified,
             "sessions": len(own),
@@ -461,6 +556,7 @@ def cmd_whoami(args):
         return EXIT_OK
 
     emit("当前账号：%s (%s)" % (alias, uid))
+    emit("数据版本：%s" % ("、".join(editions) if editions else "未知"))
     emit("识别方式：%s" % source)
     emit("本机可见：%d 条活跃会话 ｜ 最近活跃 %s" % (len(own), fmt_ts(last)))
     emit("提示：识别结果仅供标注，不用于权限判断。")
@@ -468,9 +564,7 @@ def cmd_whoami(args):
 
 
 def cmd_accounts(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    con.close()
+    idx = load_index()
 
     groups = {}
     for row in idx.values():
@@ -495,9 +589,11 @@ def cmd_accounts(args):
                     pass
         la = max([r.get("last_activity_at") or 0 for r in rows] or [0])
         ca = min([r.get("created_at") or 0 for r in rows] or [0])
+        editions = sorted({r.get("_edition") for r in rows if r.get("_edition")})
         result.append({
             "alias": label,
             "user_id": uid,
+            "editions": editions,
             "registered": bool(alias),
             "sessions": len(rows),
             "with_body": has_body,
@@ -516,7 +612,8 @@ def cmd_accounts(args):
     emit("本机可见账号（只读统计，不含任何凭据）")
     emit("")
     for a in result:
-        emit("%s  (%s)" % (a["alias"], a["user_id"]))
+        ed = ("（%s）" % "、".join(a["editions"])) if a.get("editions") else ""
+        emit("%s%s  (%s)" % (a["alias"], ed, a["user_id"]))
         emit("  会话数 %d（其中有正文 %d） ｜ 正文总量 %s"
              % (a["sessions"], a["with_body"], a["size"]))
         emit("  时间范围 %s ｜ 最近活跃 %s"
@@ -533,9 +630,7 @@ def cmd_accounts(args):
 
 
 def cmd_ledger(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    con.close()
+    idx = load_index()
 
     rows = []
     for row in idx.values():
@@ -653,7 +748,7 @@ def _day_end(s):
         die(EXIT_ARG, "日期格式应为 YYYY-MM-DD，收到：%s" % s)
 
 
-def _find_session(con, idx, token):
+def _find_session(idx, token):
     token = (token or "").strip()
     if not token:
         die(EXIT_ARG, "缺少会话标识")
@@ -690,11 +785,9 @@ def _find_session(con, idx, token):
 
 
 def cmd_show(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    con.close()
+    idx = load_index()
 
-    row = _find_session(con, idx, args.session)
+    row = _find_session(idx, args.session)
     sid = row["id"]
     uid = row.get("user_id") or ""
     owner_alias = alias_for(uid) or UNKNOWN_ALIAS
@@ -1070,14 +1163,12 @@ def cmd_note(args):
     if not pairs and not bp:
         die(EXIT_ARG, "至少要给一条内容：--conclusion / --pending / --open / --artifact / --next / --breakpoint")
 
-    con = connect_ro()
-    idx = sessions_index(con)
+    idx = load_index()
     if args.session:
-        row = _find_session(con, idx, args.session)
+        row = _find_session(idx, args.session)
         sid = row["id"]
     else:
         sid, _row = detect_current_session(idx)
-    con.close()
 
 
     root = ""
@@ -1240,10 +1331,8 @@ def _pending_candidates(turns, max_n=50):
 
 
 def cmd_pending(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    row = _find_session(con, idx, args.session)
-    con.close()
+    idx = load_index()
+    row = _find_session(idx, args.session)
     sid = row["id"]
     uid = row.get("user_id") or ""
     owner_alias = alias_for(uid) or UNKNOWN_ALIAS
@@ -1295,9 +1384,7 @@ def _unresolved_of(turns):
 
 
 def cmd_resume(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    con.close()
+    idx = load_index()
 
 
     if not args.project:
@@ -1554,14 +1641,12 @@ def _prompt_text(items):
 
 
 def cmd_handoff(args):
-    con = connect_ro()
-    idx = sessions_index(con)
-    con.close()
+    idx = load_index()
 
 
     export_info = None
     if args.export:
-        row = _find_session(con, idx, args.export)
+        row = _find_session(idx, args.export)
         sid = row["id"]
         uid = row.get("user_id") or ""
         owner_alias = alias_for(uid) or UNKNOWN_ALIAS
@@ -1718,10 +1803,9 @@ def cmd_selftest(_args):
         checks.append((name, None, why))
 
     try:
-        con = connect_ro()
-        idx = sessions_index(con)
-        con.close()
+        idx = load_index()
         chk("能读取本机会话表", isinstance(idx, dict), "%d 条会话" % len(idx))
+        chk("能发现 WorkBuddy 数据根", bool(ROOTS), "、".join(r["edition"] for r in ROOTS))
     except SystemExit:
         raise
     except Exception as e:

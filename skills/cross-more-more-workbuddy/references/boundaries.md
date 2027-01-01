@@ -2,7 +2,7 @@
 
 ## 适用平台
 
-- 仅适配 **WorkBuddy 电脑版**（Windows / macOS），数据位于用户主目录下的 `.workbuddy`。
+- 适配 **WorkBuddy 电脑版**（国内版）与 **WorkBuddy AI**（国际版），数据分别位于用户主目录下的 `.workbuddy` 与 `.workbuddy-ai`，自动识别；中英文对话都可用。
 - 需要本机已安装 Python 3（仅标准库）。
 - 同一台电脑上存在多个 WorkBuddy 账号时才有意义；单账号也能用，只是等价于「读自己的历史会话」。
 

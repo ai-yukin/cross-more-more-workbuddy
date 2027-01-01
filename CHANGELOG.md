@@ -1,5 +1,12 @@
 # 更新日志
 
+## 1.1.0 — 2027-01-01
+
+- 一个 Skill 同时适配国内版 WorkBuddy 与 WorkBuddy AI（国际版）：自动识别 `~/.workbuddy` 与 `~/.workbuddy-ai` 两个数据根，两个版本都装时同时读取，输出里账号标注「国内版 / 国际版」。
+- 两个版本共用一本账本，国内版账号与国际版账号之间也能接力；账本默认落在 `~/.workbuddy/cross-more-more`，只有国际版时落在 `~/.workbuddy-ai/cross-more-more`。
+- 英文触发与双语回复：句子里含 Cross-More-More 加 remember / continue / projects / hand off 同样触发；没带关键词只说 "continue where we left off" 时只问一句要不要用 Cross-More-More。回复跟随用户语言，引用老会话原文照录不翻译。
+- 中英双语概述与描述，新增英文标签与 `summary_en` / `description_en`。
+
 ## 1.0.3 — 2027-01-01
 
 - 「描述」统一为一句话定位（与 SkillHub 页面一致）。
